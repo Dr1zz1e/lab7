@@ -15,10 +15,8 @@ router = APIRouter()
     responses={404: {"detail": "User not found"}}
 )
 async def get_user(user_id: int):
-    q = select(User).where(User.id == user_id)
-
     with Database() as db:
-        user = db.scalars(q).first()
+        user = db.get(User, user_id)
         if user is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
 
